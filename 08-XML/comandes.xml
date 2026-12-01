@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    ENUNCIAT
+    Marca amb XML el següent text, de manera que apareguin les etiquetes:
+    destinatari de la comanda, article demanat, direcció d'entrega, data d'entrega.
+    Primer crea l'esquema de l'estructura.
+
+    Comanda pel senyor Juan Delgado Martínez. La comanda està formada per una
+    bicicleta A2023. Entregar al C/ Barco 4, 3er pis, porta 1, el dia 19-5-2018.
+
+    Comanda pel senyor Pere Rodríguez Giralt. La comanda està formada per funda
+    Samsung S9. Entregar al C/ Ponent 45, 2on pis, porta 2, el dia 21-01-2018.
+-->
+<!-- Comandes pendents d'entrega -->
+
+
+<comandes>
+
+    <!-- Primera comanda -->
+    <comanda numero="1">
+        <destinatari tractament="senyor">
+            <nom>Juan</nom>
+            <cognom1>Delgado</cognom1>
+            <cognom2>Martínez</cognom2>
+        </destinatari>
+        <article_demanat quantitat="1">Bicicleta A2023</article_demanat>
+        <direccio_entrega>
+            <carrer>C/ Barco</carrer>
+            <numero>4</numero>
+            <pis>3r</pis>
+            <porta>1</porta>
+        </direccio_entrega>
+        <data_entrega format="dd-mm-aaaa">19-05-2018</data_entrega>
+    </comanda>
+
+    <!-- Segona comanda -->
+    <comanda numero="2">
+        <destinatari tractament="senyor">
+            <nom>Pere</nom>
+            <cognom1>Rodríguez</cognom1>
+            <cognom2>Giralt</cognom2>
+        </destinatari>
+        <article_demanat quantitat="1">Funda Samsung S9</article_demanat>
+        <direccio_entrega>
+            <carrer>C/ Ponent</carrer>
+            <numero>45</numero>
+            <pis>2n</pis>
+            <porta>2</porta>
+        </direccio_entrega>
+        <data_entrega format="dd-mm-aaaa">21-01-2018</data_entrega>
+    </comanda>
+
+</comandes>

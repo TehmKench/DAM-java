@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE aeroport [
+  <!ELEMENT aeroport (nom, vols, data)>
+  <!ELEMENT nom (#PCDATA)>
+  <!ELEMENT vols (vol+)>
+  <!ELEMENT vol (diari?, origen, desti, sortida, arribada)>
+  <!ATTLIST vol
+    codi  ID        #REQUIRED
+    estat (C|E|R)   "E">
+  <!ELEMENT diari EMPTY>
+  <!ELEMENT origen (#PCDATA)>
+  <!ELEMENT desti (#PCDATA)>
+  <!ELEMENT sortida (#PCDATA)>
+  <!ELEMENT arribada (#PCDATA)>
+  <!ELEMENT data (#PCDATA)>
+]>
+<aeroport>
+  <nom>JFK</nom>
+  <vols>
+    <vol codi="V22" estat="R">
+      <diari/>
+      <origen>New York</origen>
+      <desti>Chicago</desti>
+      <sortida>9:30</sortida>
+      <arribada>11:30</arribada>
+    </vol>
+    <vol codi="V23" estat="C">
+      <origen>New York</origen>
+      <desti>Miami</desti>
+      <sortida>10:15</sortida>
+      <arribada>11:15</arribada>
+    </vol>
+  </vols>
+  <data>20/12/2013</data>
+</aeroport>

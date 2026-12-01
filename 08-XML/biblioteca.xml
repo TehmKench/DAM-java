@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    ENUNCIAT
+    Informatització d'una biblioteca pública en forma d'arxiu XML.
+    - Cada llibre té ISBN, autor, títol, nombre de pàgines i data de publicació.
+    - Cada vegada que un lector agafa un llibre s'apunta el DNI del lector,
+      quan l'ha agafat i quan l'ha tornat.
+    - De cada llibre es pot saber si està en préstec o no.
+    - De cada llibre es pot veure la llista dels lectors que l'han llegit.
+
+    DISSENY
+    Els préstecs pengen de cada llibre: així la llista de lectors d'un llibre
+    és directament el conjunt de DNI dels seus préstecs.
+    Un llibre està en préstec si té algun préstec sense <dataDevolucio>
+    (aquí també s'indica a l'atribut enPrestec per consultar-ho de seguida).
+-->
+<biblioteca>
+
+    <llibre isbn="978-84-376-0494-7" enPrestec="no">
+        <autor>Miguel de Cervantes</autor>
+        <titol>Don Quijote de la Mancha</titol>
+        <numPagines>1376</numPagines>
+        <dataPublicacio>1605-01-16</dataPublicacio>
+        <prestecs>
+            <prestec>
+                <dniLector>12345678A</dniLector>
+                <dataPrestec>2026-01-12</dataPrestec>
+                <dataDevolucio>2026-02-02</dataDevolucio>
+            </prestec>
+            <prestec>
+                <dniLector>23456789B</dniLector>
+                <dataPrestec>2026-03-05</dataPrestec>
+                <dataDevolucio>2026-03-26</dataDevolucio>
+            </prestec>
+        </prestecs>
+    </llibre>
+
+    <llibre isbn="978-84-204-8250-1" enPrestec="si">
+        <autor>Gabriel García Márquez</autor>
+        <titol>Cien años de soledad</titol>
+        <numPagines>471</numPagines>
+        <dataPublicacio>1967-05-30</dataPublicacio>
+        <prestecs>
+            <prestec>
+                <dniLector>34567890C</dniLector>
+                <dataPrestec>2026-02-10</dataPrestec>
+                <dataDevolucio>2026-03-01</dataDevolucio>
+            </prestec>
+            <prestec>
+                <dniLector>12345678A</dniLector>
+                <dataPrestec>2026-10-05</dataPrestec>
+                <dataDevolucio/>
+            </prestec>
+        </prestecs>
+    </llibre>
+
+    <llibre isbn="978-84-233-5211-5" enPrestec="no">
+        <autor>Mercè Rodoreda</autor>
+        <titol>La plaça del Diamant</titol>
+        <numPagines>256</numPagines>
+        <dataPublicacio>1962-01-01</dataPublicacio>
+        <prestecs>
+            <prestec>
+                <dniLector>45678901D</dniLector>
+                <dataPrestec>2026-04-14</dataPrestec>
+                <dataDevolucio>2026-05-02</dataDevolucio>
+            </prestec>
+        </prestecs>
+    </llibre>
+
+    <llibre isbn="978-84-663-1520-8" enPrestec="no">
+        <autor>George Orwell</autor>
+        <titol>1984</titol>
+        <numPagines>352</numPagines>
+        <dataPublicacio>1949-06-08</dataPublicacio>
+        <prestecs/>
+    </llibre>
+
+</biblioteca>

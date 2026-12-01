@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE videoteca [
+   <!ELEMENT videoteca (pelicula+)>
+
+   <!-- CORREGIDO: antes (titulo,director,actor,sinopsis+)
+        director+  -> REC tiene 2 directores y todas tienen al menos 1
+        actor*     -> Mad Max 2, Torrente 1, REC 0  (0 o más)
+        sinopsis?  -> solo Mad Max la tiene, y como mucho 1 (0 o 1) -->
+   <!ELEMENT pelicula (titulo, director+, actor*, sinopsis?)>
+
+   <!-- CORREGIDO: antes "genero ID #REQUIRED"
+        ID es para valores únicos (como un DNI); dos pelis de acción darían error.
+        Como solo toma unos pocos valores fijos -> enumeración (a|b|c) -->
+   <!-- AÑADIDO: faltaba declarar "duracion". Torrente no la tiene -> #IMPLIED (opcional) -->
+   <!ATTLIST pelicula genero (accion|comedia|terror) #REQUIRED
+                      duracion CDATA #IMPLIED>
+
+   <!ELEMENT titulo (#PCDATA)>
+   <!ELEMENT director (#PCDATA)>
+   <!ELEMENT actor (#PCDATA)>
+   <!ELEMENT sinopsis (#PCDATA)>
+]>
+<videoteca>
+    <pelicula genero="accion" duracion="120">
+        <titulo>Mad Max</titulo>
+        <director>George Miller</director>
+        <actor>Tom Hardy</actor>
+        <actor>Charlize Theron</actor>
+        <sinopsis>Persecución en el desierto.</sinopsis>
+    </pelicula>
+    <pelicula genero="comedia">
+        <titulo>Torrente</titulo>
+        <director>Santiago Segura</director>
+        <actor>Santiago Segura</actor>
+    </pelicula>
+    <pelicula genero="terror" duracion="95">
+        <titulo>REC</titulo>
+        <director>Jaume Balagueró</director>
+        <director>Paco Plaza</director>
+    </pelicula>
+</videoteca>

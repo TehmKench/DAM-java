@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hospital [
+    <!ELEMENT hospital (paciente+)>
+    <!-- AÑADIDO: el atributo nombre de <hospital> (sale y es obligatorio) -->
+    <!ATTLIST hospital nombre CDATA #REQUIRED>
+
+    <!-- CORREGIDO: antes (nombre,edad,alergia,visita,seguro_privado*,seguro_social+)
+         - orden: los seguros van ANTES de visita, como en el XML
+         - alergia*  -> H2 tiene 0, H3 tiene 2
+         - visita*   -> H2 tiene 0, H1 tiene 2
+         - (seguro_privado | seguridad_social) -> cada paciente tiene UNO U OTRO, nunca los dos
+         - el nombre era seguridad_social, no seguro_social -->
+    <!ELEMENT paciente (nombre, edad, alergia*, (seguro_privado | seguridad_social), visita*)>
+
+    <!-- CORREGIDO: antes  <!ATTLIST paciente (H1|H2|H3)#REQUIRED>  planta CDATA #IMPLIED>
+         - faltaba el NOMBRE del atributo: id
+         - ID en vez de (H1|H2|H3): identifica y no se repite, y vale para H4, H5...
+         - faltaba espacio antes de #REQUIRED y sobraba el ">" del medio
+         - planta: tu #IMPLIED era válido; lo cambio a valor por defecto "0" -->
+    <!ATTLIST paciente id     ID    #REQUIRED
+                       planta CDATA "0">
+
+    <!-- AÑADIDO: los hijos -->
+    <!ELEMENT nombre (#PCDATA)>
+    <!ELEMENT edad (#PCDATA)>
+    <!ELEMENT alergia (#PCDATA)>
+    <!-- AÑADIDO: <seguro_privado/> va vacío -> EMPTY -->
+    <!ELEMENT seguro_privado EMPTY>
+    <!ELEMENT seguridad_social (#PCDATA)>
+    <!-- AÑADIDO: visita tiene texto Y atributos (salen siempre -> #REQUIRED) -->
+    <!ELEMENT visita (#PCDATA)>
+    <!ATTLIST visita fecha  CDATA #REQUIRED
+                     medico CDATA #REQUIRED>
+]>
+<hospital nombre="La Paz">
+    <paciente id="H1" planta="2">
+        <nombre>Marta Ruiz</nombre>
+        <edad>34</edad>
+        <alergia>Penicilina</alergia>
+        <seguro_privado/>
+        <visita fecha="2026-11-20" medico="Dr. Gil">Revisión</visita>
+        <visita fecha="2026-11-24" medico="Dra. Sanz">Análisis</visita>
+    </paciente>
+    <paciente id="H2">
+        <nombre>Pedro Gómez</nombre>
+        <edad>70</edad>
+        <seguridad_social>28/12345678</seguridad_social>
+    </paciente>
+    <paciente id="H3" planta="1">
+        <nombre>Lucía Mora</nombre>
+        <edad>8</edad>
+        <alergia>Polen</alergia>
+        <alergia>Lactosa</alergia>
+        <seguridad_social>28/87654321</seguridad_social>
+        <visita fecha="2026-11-22" medico="Dr. Gil">Urgencias</visita>
+    </paciente>
+</hospital>

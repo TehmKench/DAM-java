@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE coches [
+<!ELEMENT coches (coche+)>
+<!ELEMENT coche (marca, modelo, puertas, color, precio)>
+<!ATTLIST coche matricula CDATA #REQUIRED>
+<!ELEMENT marca (#PCDATA)>
+<!ELEMENT modelo (#PCDATA)>
+<!ELEMENT puertas (#PCDATA)>
+<!ELEMENT color (#PCDATA)>
+<!ELEMENT precio (#PCDATA)>
+<!ATTLIST precio venta (Nuevo|Ocasion) #REQUIRED>
+]>
+<coches>
+    <coche matricula="9303KYB">
+        <marca>Seat</marca>
+        <modelo>Leon</modelo>
+        <puertas>5</puertas>
+        <color>Rojo</color>
+        <precio venta="Nuevo">20000</precio>
+    </coche>
+
+    <coche matricula="8729WSA">
+        <marca>Kia</marca>
+        <modelo>Ceed</modelo>
+        <puertas>3</puertas>
+        <color>Negro</color>
+        <precio venta="Ocasion">10000</precio>
+    </coche>
+</coches>

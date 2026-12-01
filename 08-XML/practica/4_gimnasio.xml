@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gimnasio [
+    <!ELEMENT gimnasio (socio+)>
+    <!-- CORREGIDO: antes  <!ATTLIST gimanasio ciudad ID #REQUIRED>
+         - "gimanasio" mal escrito -> gimnasio
+         - ciudad no identifica nada único -> CDATA, no ID
+         - AÑADIDO telefono aquí: pertenece a <gimnasio>, no a <socio> -->
+    <!ATTLIST gimnasio ciudad   CDATA #REQUIRED
+                       telefono CDATA #REQUIRED>
+
+    <!-- CORREGIDO: antes (nombre,apellido,fecha_alta,( email | telefono_movil ),clase,entrenador_personal?)
+         - apellido+  -> S101 y S103 tienen 2
+         - clase*     -> S102 tiene 0, S101 tiene 2
+         - AÑADIDO taquilla? al final: solo la tienen S101 y S104
+         - BIEN: (email | telefono_movil) y entrenador_personal? -->
+    <!ELEMENT socio (nombre, apellido+, fecha_alta, (email | telefono_movil), clase*, entrenador_personal?, taquilla?)>
+
+    <!-- CORREGIDO: antes  cuota CDATA #REQUIRED  y  telefono CDATA #REQUIRED
+         - BIEN: num_socio ID (S101, S102... único)
+         - cuota: valores fijos que se repiten -> enumeración (CDATA validaba, pero es peor)
+         - telefono quitado de aquí (era del gimnasio)
+         - AÑADIDO descuento: solo lo tiene S102 -> #IMPLIED -->
+    <!ATTLIST socio num_socio ID #REQUIRED
+                    cuota     (mensual|trimestral|anual) #REQUIRED
+                    descuento CDATA #IMPLIED>
+
+    <!ELEMENT nombre (#PCDATA)>
+    <!ELEMENT apellido (#PCDATA)>
+    <!ELEMENT fecha_alta (#PCDATA)>
+    <!ELEMENT email (#PCDATA)>
+    <!ELEMENT telefono_movil (#PCDATA)>
+    <!ELEMENT clase (#PCDATA)>
+
+    <!-- CORREGIDO: antes  dia ID #REQUIRED  hora #IMPLIED   (el error de xmllint)
+         - dia: "lunes" se repite -> no puede ser ID -> CDATA
+         - hora: le faltaba el TIPO (CDATA)
+         - hora: sale en TODAS las clases -> #REQUIRED, no #IMPLIED -->
+    <!ATTLIST clase dia  CDATA #REQUIRED
+                    hora CDATA #REQUIRED>
+
+    <!ELEMENT entrenador_personal (#PCDATA)>
+    <!-- CORREGIDO: antes (#PCDATA). <taquilla/> va vacía -> EMPTY -->
+    <!ELEMENT taquilla EMPTY>
+]>
+<gimnasio ciudad="Madrid" telefono="910000000">
+    <socio num_socio="S101" cuota="mensual">
+        <nombre>Carlos</nombre>
+        <apellido>Vidal</apellido>
+        <apellido>Romero</apellido>
+        <fecha_alta>2025-09-01</fecha_alta>
+        <email>carlos@mail.com</email>
+        <clase dia="lunes" hora="18:00">Spinning</clase>
+        <clase dia="miercoles" hora="19:00">Crossfit</clase>
+        <taquilla/>
+    </socio>
+    <socio num_socio="S102" cuota="anual" descuento="10">
+        <nombre>Elena</nombre>
+        <apellido>Martín</apellido>
+        <fecha_alta>2024-01-15</fecha_alta>
+        <telefono_movil>611222333</telefono_movil>
+        <entrenador_personal>Jorge</entrenador_personal>
+    </socio>
+    <socio num_socio="S103" cuota="mensual">
+        <nombre>Raúl</nombre>
+        <apellido>Soto</apellido>
+        <apellido>Prieto</apellido>
+        <fecha_alta>2026-03-10</fecha_alta>
+        <email>raul@mail.com</email>
+        <clase dia="viernes" hora="10:00">Yoga</clase>
+    </socio>
+    <socio num_socio="S104" cuota="trimestral">
+        <nombre>Sara</nombre>
+        <apellido>León</apellido>
+        <fecha_alta>2026-10-02</fecha_alta>
+        <telefono_movil>622444555</telefono_movil>
+        <clase dia="lunes" hora="18:00">Spinning</clase>
+        <taquilla/>
+    </socio>
+</gimnasio>

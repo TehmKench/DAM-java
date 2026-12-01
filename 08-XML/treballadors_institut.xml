@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    ENUNCIAT
+    Document XML ben format que descriu l'estructura dels treballadors de l'institut:
+    docents (professors, agrupats en departaments) i no docents (PAS: neteja,
+    administració i consergeria). Etiquetes generals i reutilitzables.
+    Les dades de cada treballador (nom, cognoms, DNI, adreça) s'afegeixen només
+    per a uns quants treballadors per grup; numEmpleats és el total real del grup.
+-->
+<institut>
+
+    <!-- Personal docent: cada grup és un departament -->
+    <collectiu tipus="docent">
+        <nom>Professors</nom>
+
+        <grup>
+            <nom>Informàtica</nom>
+            <cap>Maria García López</cap>
+            <numEmpleats>5</numEmpleats>
+            <treballador>
+                <nom>Maria</nom>
+                <cognoms>García López</cognoms>
+                <dni>12345678A</dni>
+                <adreca>Carrer Major, 15, 08001 Barcelona</adreca>
+            </treballador>
+            <treballador>
+                <nom>Joan</nom>
+                <cognoms>Martínez Ruiz</cognoms>
+                <dni>23456789B</dni>
+                <adreca>Avinguda Diagonal, 450, 08006 Barcelona</adreca>
+            </treballador>
+            <treballador>
+                <nom>Laura</nom>
+                <cognoms>Fernández Gómez</cognoms>
+                <dni>34567890C</dni>
+                <adreca>Carrer de Balmes, 120, 08008 Barcelona</adreca>
+            </treballador>
+        </grup>
+
+        <grup>
+            <nom>Matemàtiques</nom>
+            <cap>Pere Rodríguez Sánchez</cap>
+            <numEmpleats>4</numEmpleats>
+            <treballador>
+                <nom>Pere</nom>
+                <cognoms>Rodríguez Sánchez</cognoms>
+                <dni>45678901D</dni>
+                <adreca>Carrer de Provença, 200, 08036 Barcelona</adreca>
+            </treballador>
+        </grup>
+
+        <grup>
+            <nom>Socials</nom>
+            <cap>Carles Muñoz Ortega</cap>
+            <numEmpleats>3</numEmpleats>
+            <treballador>
+                <nom>Carles</nom>
+                <cognoms>Muñoz Ortega</cognoms>
+                <dni>67890123F</dni>
+                <adreca>Carrer de Diputació, 250, 08007 Barcelona</adreca>
+            </treballador>
+        </grup>
+    </collectiu>
+
+    <!-- Personal no docent (Personal d'Administració i Serveis) -->
+    <collectiu tipus="no_docent">
+        <nom>Personal d'Administració i Serveis</nom>
+
+        <grup>
+            <nom>Neteja</nom>
+            <cap>Rosa Vidal Ferrer</cap>
+            <numEmpleats>6</numEmpleats>
+            <empresa>NetServeis SL</empresa>
+            <treballador>
+                <nom>Rosa</nom>
+                <cognoms>Vidal Ferrer</cognoms>
+                <dni>78901234G</dni>
+                <adreca>Carrer de Sants, 100, 08028 Barcelona</adreca>
+            </treballador>
+            <treballador>
+                <nom>Antonio</nom>
+                <cognoms>Romero Jiménez</cognoms>
+                <dni>89012345H</dni>
+                <adreca>Carrer de la Creu, 45, 08028 Barcelona</adreca>
+            </treballador>
+            <treballador>
+                <nom>Carmen</nom>
+                <cognoms>Gil Navarro</cognoms>
+                <dni>90123456I</dni>
+                <adreca>Carrer de Numància, 80, 08029 Barcelona</adreca>
+            </treballador>
+        </grup>
+
+        <grup>
+            <nom>Administració</nom>
+            <cap>Jordi Serra Domènech</cap>
+            <numEmpleats>4</numEmpleats>
+            <treballador>
+                <nom>Jordi</nom>
+                <cognoms>Serra Domènech</cognoms>
+                <dni>01234567J</dni>
+                <adreca>Carrer de Casanova, 60, 08011 Barcelona</adreca>
+            </treballador>
+            <treballador>
+                <nom>Marta</nom>
+                <cognoms>Herrera Molina</cognoms>
+                <dni>11223344K</dni>
+                <adreca>Carrer d'Aribau, 150, 08036 Barcelona</adreca>
+            </treballador>
+        </grup>
+
+        <grup>
+            <nom>Consergeria</nom>
+            <cap>Francesc Ribera Vila</cap>
+            <numEmpleats>3</numEmpleats>
+            <treballador>
+                <nom>Francesc</nom>
+                <cognoms>Ribera Vila</cognoms>
+                <dni>22334455L</dni>
+                <adreca>Carrer del Comte d'Urgell, 180, 08036 Barcelona</adreca>
+            </treballador>
+            <treballador>
+                <nom>Elena</nom>
+                <cognoms>Moreno Castro</cognoms>
+                <dni>33445566M</dni>
+                <adreca>Carrer de Floridablanca, 90, 08015 Barcelona</adreca>
+            </treballador>
+        </grup>
+    </collectiu>
+
+</institut>
